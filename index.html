@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenShine Fertilizers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:  #1a4d2e;
+      --green-mid:   #2d7a4f;
+      --green-light: #4caf70;
+      --green-pale:  #e8f5ee;
+      --yellow:      #f4c430;
+      --text-dark:   #1c2b1e;
+      --text-mid:    #4a5c4d;
+      --text-light:  #7a8c7d;
+      --white:       #ffffff;
+      --radius:      12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ───────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 70px;
+      background: rgba(26, 77, 46, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(0,0,0,.15);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--yellow); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,.85);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--yellow); }
+
+    .nav-cta {
+      background: var(--yellow);
+      color: var(--green-dark) !important;
+      padding: .45rem 1.1rem;
+      border-radius: 6px;
+      font-weight: 700 !important;
+    }
+    .nav-cta:hover { background: #ffd44f !important; color: var(--green-dark) !important; }
+
+    /* hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: .3s; }
+
+    /* ── HERO ──────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 100px 5% 60px;
+      background:
+        linear-gradient(135deg, rgba(26,77,46,.88) 0%, rgba(45,122,79,.75) 60%, transparent 100%),
+        url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=1600&q=80') center/cover no-repeat;
+      position: relative;
+    }
+
+    .hero-content { max-width: 680px; }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--green-dark);
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: .35rem .9rem;
+      border-radius: 4px;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.12;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 span { color: var(--yellow); }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.88);
+      max-width: 540px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--yellow);
+      color: var(--green-dark);
+      padding: .85rem 2rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: .95rem;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(244,196,48,.4); }
+
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,.7);
+      color: var(--white);
+      padding: .85rem 2rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: .95rem;
+      text-decoration: none;
+      transition: .2s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.12); }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      flex-wrap: wrap;
+    }
+    .stat { color: var(--white); }
+    .stat-num { font-size: 2rem; font-weight: 800; color: var(--yellow); display: block; }
+    .stat-label { font-size: .82rem; color: rgba(255,255,255,.75); margin-top: .1rem; }
+
+    /* ── SECTIONS SHARED ───────────────────────────────── */
+    section { padding: 90px 5%; }
+
+    .section-tag {
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--green-mid);
+      margin-bottom: .6rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-mid);
+      max-width: 560px;
+      margin-top: .8rem;
+    }
+
+    /* ── ABOUT ─────────────────────────────────────────── */
+    .about { background: var(--green-pale); }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-img {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+    .about-img img {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      display: block;
+      border-radius: 20px;
+    }
+    .about-img-badge {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      background: var(--white);
+      border-radius: 12px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,.12);
+    }
+    .about-img-badge .icon { font-size: 2rem; }
+    .about-img-badge strong { display: block; font-size: .95rem; color: var(--green-dark); }
+    .about-img-badge span { font-size: .78rem; color: var(--text-light); }
+
+    .about-text .section-sub { max-width: 100%; }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.8rem;
+    }
+    .feat-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .7rem;
+      padding: .9rem 1rem;
+      background: var(--white);
+      border-radius: 10px;
+    }
+    .feat-icon { font-size: 1.3rem; margin-top: .1rem; }
+    .feat-text strong { display: block; font-size: .9rem; color: var(--text-dark); }
+    .feat-text span { font-size: .8rem; color: var(--text-light); }
+
+    /* ── SERVICES ──────────────────────────────────────── */
+    .services { background: var(--white); }
+
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      border: 1.5px solid #e4ede7;
+      border-radius: 16px;
+      padding: 2rem;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(45,122,79,.12);
+      border-color: var(--green-light);
+    }
+    .card-icon {
+      width: 52px; height: 52px;
+      background: var(--green-pale);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+    .card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; }
+    .card p { font-size: .88rem; color: var(--text-mid); line-height: 1.65; }
+
+    .card-popular {
+      background: var(--green-dark);
+      border-color: var(--green-dark);
+    }
+    .card-popular .card-icon { background: rgba(255,255,255,.1); }
+    .card-popular h3, .card-popular p { color: var(--white); }
+    .card-popular p { color: rgba(255,255,255,.78); }
+
+    /* ── PRICING ───────────────────────────────────────── */
+    .pricing { background: var(--green-pale); }
+
+    .pricing-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 3.5rem;
+    }
+    .pricing-header .section-sub { margin: .8rem auto 0; }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 2.2rem;
+      border: 2px solid transparent;
+      transition: .3s;
+      position: relative;
+    }
+    .pricing-card:hover { border-color: var(--green-light); transform: translateY(-4px); }
+
+    .pricing-card.featured {
+      background: var(--green-dark);
+      border-color: var(--green-dark);
+    }
+    .pricing-card.featured * { color: var(--white) !important; }
+
+    .plan-badge {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: .25rem .75rem;
+      border-radius: 20px;
+      background: var(--green-pale);
+      color: var(--green-mid);
+      margin-bottom: 1rem;
+    }
+    .featured .plan-badge { background: rgba(255,255,255,.15); color: var(--yellow); }
+
+    .pricing-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: .5rem; }
+    .price { display: flex; align-items: baseline; gap: .25rem; margin: 1.2rem 0; }
+    .price-currency { font-size: 1.2rem; font-weight: 600; color: var(--text-mid); }
+    .price-amount { font-size: 2.8rem; font-weight: 800; line-height: 1; color: var(--text-dark); }
+    .price-period { font-size: .85rem; color: var(--text-light); }
+
+    .pricing-features {
+      list-style: none;
+      margin: 1.5rem 0 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+    .pricing-features li {
+      font-size: .88rem;
+      color: var(--text-mid);
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+    .pricing-features li::before { content: '✓'; color: var(--green-mid); font-weight: 700; }
+    .featured .pricing-features li { color: rgba(255,255,255,.82); }
+    .featured .pricing-features li::before { color: var(--yellow); }
+
+    .btn-plan {
+      display: block;
+      text-align: center;
+      padding: .85rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: .9rem;
+      text-decoration: none;
+      transition: .2s;
+      border: 2px solid var(--green-mid);
+      color: var(--green-mid);
+    }
+    .btn-plan:hover { background: var(--green-mid); color: var(--white); }
+    .featured .btn-plan {
+      background: var(--yellow);
+      color: var(--green-dark);
+      border-color: var(--yellow);
+    }
+    .featured .btn-plan:hover { background: #ffd44f; border-color: #ffd44f; }
+
+    /* ── CONTACT ───────────────────────────────────────── */
+    .contact { background: var(--white); }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    .contact-info .section-sub { margin-bottom: 2rem; }
+
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .contact-detail-icon {
+      width: 42px; height: 42px;
+      background: var(--green-pale);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-detail strong { display: block; font-size: .9rem; font-weight: 600; }
+    .contact-detail span { font-size: .85rem; color: var(--text-light); }
+
+    .contact-form {
+      background: var(--green-pale);
+      border-radius: 20px;
+      padding: 2.5rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+    .form-group label { font-size: .82rem; font-weight: 600; color: var(--text-dark); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: .75rem 1rem;
+      border: 1.5px solid #d4e4d8;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: .9rem;
+      color: var(--text-dark);
+      background: var(--white);
+      transition: border-color .2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--green-mid); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .btn-submit {
+      width: 100%;
+      padding: .9rem;
+      background: var(--green-dark);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      font-size: .95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+      font-family: inherit;
+    }
+    .btn-submit:hover { background: var(--green-mid); transform: translateY(-1px); }
+
+    /* ── FOOTER ────────────────────────────────────────── */
+    footer {
+      background: var(--green-dark);
+      color: rgba(255,255,255,.8);
+      padding: 60px 5% 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .footer-brand .logo { font-size: 1.4rem; display: block; margin-bottom: .8rem; }
+    .footer-brand p { font-size: .85rem; line-height: 1.7; color: rgba(255,255,255,.65); }
+
+    .footer-col h4 { color: var(--white); font-size: .9rem; font-weight: 700; margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+    .footer-col a { color: rgba(255,255,255,.65); text-decoration: none; font-size: .85rem; transition: color .2s; }
+    .footer-col a:hover { color: var(--yellow); }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 2rem auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .82rem;
+      color: rgba(255,255,255,.45);
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    /* ── RESPONSIVE ────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-img img { height: 300px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .nav-links { display: none; flex-direction: column; position: fixed; top: 70px; left: 0; right: 0; background: var(--green-dark); padding: 1.5rem 5%; gap: 1rem; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-stats { gap: 1.5rem; }
+      .about-features { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+
+    /* scroll-reveal animation */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────── -->
+<nav>
+  <span class="logo">Green<span>Shine</span></span>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────── -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="hero-badge">🌱 Premium Agricultural Fertilizers</span>
+    <h1>Nourish Your Soil,<br><span>Multiply</span> Your Harvest</h1>
+    <p>GreenShine delivers high-quality fertilizers crafted from premium raw materials — designed to boost crop yield, enrich soil health, and power sustainable agriculture.</p>
+    <div class="hero-buttons">
+      <a href="#services" class="btn-primary">Explore Products</a>
+      <a href="#contact" class="btn-outline">Contact Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Farmers Served</span></div>
+      <div class="stat"><span class="stat-num">12+</span><span class="stat-label">Product Lines</span></div>
+      <div class="stat"><span class="stat-num">98%</span><span class="stat-label">Client Satisfaction</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ─────────────────────────────────────── -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1592982537447-7f2e243c9965?w=800&q=80" alt="Fertilizer raw materials" />
+      <div class="about-img-badge">
+        <span class="icon">🏆</span>
+        <div>
+          <strong>Trusted Since 2015</strong>
+          <span>Quality Assured Products</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <p class="section-tag">About GreenShine</p>
+      <h2 class="section-title">Raw Materials, Real Results</h2>
+      <p class="section-sub">
+        GreenShine is a dedicated fertilizer company sourcing and processing premium raw materials to produce fertilizers that work. We believe every farmer deserves access to scientifically-backed soil nutrition — at a fair price.
+      </p>
+      <p class="section-sub" style="margin-top:1rem;">
+        From nitrogen-rich compounds to potassium blends and micronutrient mixes, our products are formulated for maximum crop response. We work directly with raw material suppliers to ensure consistency, purity, and potency in every bag.
+      </p>
+      <div class="about-features">
+        <div class="feat-item">
+          <span class="feat-icon">🌿</span>
+          <div class="feat-text"><strong>Natural Raw Materials</strong><span>Sustainably sourced inputs</span></div>
+        </div>
+        <div class="feat-item">
+          <span class="feat-icon">🔬</span>
+          <div class="feat-text"><strong>Lab Tested</strong><span>Every batch certified</span></div>
+        </div>
+        <div class="feat-item">
+          <span class="feat-icon">🚚</span>
+          <div class="feat-text"><strong>Fast Delivery</strong><span>Direct to your farm</span></div>
+        </div>
+        <div class="feat-item">
+          <span class="feat-icon">🤝</span>
+          <div class="feat-text"><strong>Expert Support</strong><span>Agri advisors on call</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ──────────────────────────────────── -->
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <div>
+      <p class="section-tag">What We Offer</p>
+      <h2 class="section-title">Our Fertilizer Products</h2>
+      <p class="section-sub">A complete range of fertilizers built from quality raw materials — for every crop, every season.</p>
+    </div>
+  </div>
+  <div class="cards-grid">
+    <div class="card reveal">
+      <div class="card-icon">🌾</div>
+      <h3>Nitrogen Fertilizers</h3>
+      <p>High-purity urea and ammonium nitrate blends sourced directly from raw material suppliers. Promotes lush green growth and boosts protein content in grain crops.</p>
+    </div>
+    <div class="card card-popular reveal">
+      <div class="card-icon">⭐</div>
+      <h3>NPK Compound Blends</h3>
+      <p>Balanced nitrogen-phosphorus-potassium formulations crafted from raw mineral inputs. Our bestselling all-in-one solution for most field and vegetable crops.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">💧</div>
+      <h3>Phosphate Fertilizers</h3>
+      <p>Single super phosphate and triple super phosphate derived from high-grade raw rock phosphate. Strengthens root systems and accelerates early crop establishment.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">🪨</div>
+      <h3>Potassium Fertilizers</h3>
+      <p>Muriate of potash and sulphate of potash produced from refined raw material sources. Improves drought resistance, fruit quality, and overall plant immunity.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">🌱</div>
+      <h3>Micronutrient Mixes</h3>
+      <p>Zinc, boron, iron, and manganese blends formulated to correct soil deficiencies. Targeted micronutrient supply for maximum raw material value.</p>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">♻️</div>
+      <h3>Organic Raw Blends</h3>
+      <p>Composted and bio-stimulant enriched products using natural organic raw materials. Build long-term soil fertility the sustainable way.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ───────────────────────────────────── -->
+<section class="pricing" id="pricing">
+  <div class="pricing-header reveal">
+    <p class="section-tag">Pricing Plans</p>
+    <h2 class="section-title">Simple, Transparent Pricing</h2>
+    <p class="section-sub">Choose the plan that fits your farm size. All prices per 50 kg bag. Bulk discounts available on request.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card reveal">
+      <span class="plan-badge">Starter</span>
+      <h3>Basic Farmer</h3>
+      <p style="font-size:.85rem;color:var(--text-mid);">For small landholdings &amp; home gardens</p>
+      <div class="price">
+        <span class="price-currency">PKR</span>
+        <span class="price-amount">1,800</span>
+        <span class="price-period">/ bag</span>
+      </div>
+      <ul class="pricing-features">
+        <li>Any single fertilizer product</li>
+        <li>Min. order: 5 bags</li>
+        <li>Standard delivery (5–7 days)</li>
+        <li>Basic product guidance</li>
+        <li>Invoice &amp; receipt included</li>
+      </ul>
+      <a href="#contact" class="btn-plan">Get Started</a>
+    </div>
+
+    <div class="pricing-card featured reveal">
+      <span class="plan-badge">Most Popular</span>
+      <h3>Farm Package</h3>
+      <p>For mid-scale farms needing regular supply</p>
+      <div class="price">
+        <span class="price-currency">PKR</span>
+        <span class="price-amount">1,550</span>
+        <span class="price-period">/ bag</span>
+      </div>
+      <ul class="pricing-features">
+        <li>Any 2 fertilizer products</li>
+        <li>Min. order: 20 bags</li>
+        <li>Priority delivery (2–3 days)</li>
+        <li>Soil analysis consultation</li>
+        <li>Dedicated account manager</li>
+        <li>Monthly stock planning</li>
+      </ul>
+      <a href="#contact" class="btn-plan">Choose Plan</a>
+    </div>
+
+    <div class="pricing-card reveal">
+      <span class="plan-badge">Enterprise</span>
+      <h3>Bulk Wholesale</h3>
+      <p style="font-size:.85rem;color:var(--text-mid);">For large farms, cooperatives &amp; distributors</p>
+      <div class="price">
+        <span class="price-currency">PKR</span>
+        <span class="price-amount">Custom</span>
+      </div>
+      <ul class="pricing-features">
+        <li>Full product range access</li>
+        <li>Min. order: 100 bags</li>
+        <li>Same-day bulk dispatch</li>
+        <li>On-site agronomist visits</li>
+        <li>Custom formulation options</li>
+        <li>Raw material sourcing support</li>
+      </ul>
+      <a href="#contact" class="btn-plan">Contact Sales</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ───────────────────────────────────── -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <p class="section-tag">Get In Touch</p>
+      <h2 class="section-title">Let's Grow Together</h2>
+      <p class="section-sub">Have a question about our products, pricing, or raw material sourcing? Reach out — our team responds within 24 hours.</p>
+
+      <div class="contact-detail" style="margin-top:2rem;">
+        <div class="contact-detail-icon">📍</div>
+        <div>
+          <strong>Our Office</strong>
+          <span>GreenShine Fertilizers, Pakistan</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📞</div>
+        <div>
+          <strong>Phone</strong>
+          <span>+92 300 0000000</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📧</div>
+        <div>
+          <strong>Email</strong>
+          <span>info@greenshine.pk</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">🕐</div>
+        <div>
+          <strong>Business Hours</strong>
+          <span>Mon – Sat, 9 AM – 6 PM</span>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" placeholder="Ahmad" required />
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" placeholder="Khan" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="you@example.com" required />
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="+92 300 0000000" />
+      </div>
+      <div class="form-group">
+        <label for="product">Product Interest</label>
+        <select id="product">
+          <option value="">Select a product</option>
+          <option>Nitrogen Fertilizers</option>
+          <option>NPK Compound Blends</option>
+          <option>Phosphate Fertilizers</option>
+          <option>Potassium Fertilizers</option>
+          <option>Micronutrient Mixes</option>
+          <option>Organic Raw Blends</option>
+          <option>Bulk / Custom Order</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Tell us about your farm size, crop type, or any specific requirements..."></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Send Message →</button>
+    </form>
+  </div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Green<span>Shine</span></span>
+      <p>Premium fertilizers from quality raw materials. Supporting farmers across Pakistan with products that deliver real, measurable results.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#services">Nitrogen Fertilizers</a></li>
+        <li><a href="#services">NPK Blends</a></li>
+        <li><a href="#services">Phosphate Fertilizers</a></li>
+        <li><a href="#services">Potassium Fertilizers</a></li>
+        <li><a href="#services">Micronutrients</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">info@greenshine.pk</a></li>
+        <li><a href="#">+92 300 0000000</a></li>
+        <li><a href="#">Pakistan</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 GreenShine Fertilizers. All rights reserved.</span>
+    <span>Made with 🌱 for farmers</span>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = '#2d7a4f';
+    setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; e.target.reset(); }, 3000);
+  }
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + cur ? '#f4c430' : '';
+    });
+  });
+</script>
+</body>
+</html>
